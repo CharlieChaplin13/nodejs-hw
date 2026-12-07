@@ -4,8 +4,9 @@ export const errorHandler = (err, req, res, next) => {
   console.error('Error Middleware:', err);
 
   if (isHttpError()) {
-    return res.status(err.status).json({
-      message: err.message,
+    const status = err.statusCode || err.status || 500;
+    return res.status(status).json({
+      message: err.message || err.name,
     });
   };
 
