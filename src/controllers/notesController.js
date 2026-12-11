@@ -6,34 +6,11 @@ export const getAllNotes = async (req, res) => {
     page = 1,
     perPage = 10,
     tag,
-    search,
-    sortBy = '_id',
-    sortOrder = 'asc',
+    search
   } = req.query;
 
   const skip = (page -1) * perPage;
   const limit = perPage;
-
-  // const filter = {};
-
-  // if ( search !== undefined ) {
-  //   filter.$or = [
-  //     { title: { $regex: RegExp.escape(search), $options: 'i'} },
-  //     {content: { $regex: RegExp.escape(search), $options: 'i'} }
-  //   ];
-  // }
-
-  // if ( tag !== undefined ) {
-  //   filter.tag = { $eq: tag };
-  // }
-
-  // const [notes, totalNotes] = await Promise.all([
-  //   Note.find(filter)
-  //   .sort({ [sortBy]: sortOrder })
-  //   .skip(skip)
-  //   .limit(limit),
-  //   Note.countDocuments(filter),
-  // ]);
 
   const notesQuery = Note.find({ userId: req.user._id });
 
@@ -52,7 +29,7 @@ export const getAllNotes = async (req, res) => {
 
   const [totalNotes, notes] = await Promise.all([
     notesQuery.clone().countDocuments(),
-    notesQuery.sort({ [sortBy]: sortOrder }).skip(skip).limit(limit),
+    notesQuery.sort().skip(skip).limit(limit),
   ]);
 
   const totalPages = Math.ceil(totalNotes / perPage);
@@ -63,8 +40,6 @@ export const getAllNotes = async (req, res) => {
     totalNotes,
     totalPages,
     notes,
-    sortBy,
-    sortOrder,
   });
 };
 
