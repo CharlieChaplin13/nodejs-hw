@@ -29,7 +29,7 @@ export const getAllNotes = async (req, res) => {
 
   const [totalNotes, notes] = await Promise.all([
     notesQuery.clone().countDocuments(),
-    notesQuery.sort().skip(skip).limit(limit),
+    notesQuery.sort({ createdAt: -1 }).skip(skip).limit(limit),
   ]);
 
   const totalPages = Math.ceil(totalNotes / perPage);
