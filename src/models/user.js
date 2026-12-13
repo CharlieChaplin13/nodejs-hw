@@ -3,6 +3,7 @@ import { Schema, model } from "mongoose";
 const userSchema = new Schema ({
    username: {
     type: String,
+    required: false,
     trim: true
   },
    email: {
@@ -16,6 +17,11 @@ const userSchema = new Schema ({
     required: true,
     minlength: 8
   },
+  avatar: {
+    type: String,
+    required: false,
+    default: "https://ac.goit.global/fullstack/react/default-avatar.jpg"
+  }
 }, { timestamps: true});
 
 userSchema.pre('save', function () {
